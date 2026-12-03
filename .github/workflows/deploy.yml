@@ -1,33 +1,42 @@
+# Название рабочего процесса
 name: Deploy static site
 
+# Запуск деплоя при отправке изменений в ветку main
 on:
   push:
     branches: [main]
 
+# Разрешения для чтения репозитория и публикации на GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Задачи рабочего процесса
 jobs:
+  # Задача публикации статического сайта
   deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Получение исходного кода репозитория
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Настройка GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Подготовка файлов сайта как артефакта
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}
           path: "."
 
+      # Публикация артефакта на GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
